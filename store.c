@@ -276,7 +276,7 @@ int cmd_cart(SystemState *sys, const char *cid) {
     Cart *new_c = (Cart *)malloc(sizeof(Cart));
     strncpy(new_c->cid, cid, MAX_ID_LEN - 1);
     new_c->cid[MAX_ID_LEN - 1] = '\0';
-    new_c->mid[0] = '\0'; // [NEW: Member Feature] 預設未綁定會員
+    new_c->mid[0] = '\0'; // [NEW: Member Feature] default no linked member
     new_c->items = NULL;
     new_c->next = sys->carts;
     sys->carts = new_c;
@@ -286,10 +286,10 @@ int cmd_cart(SystemState *sys, const char *cid) {
 //5. ADD
 int cmd_add(SystemState *sys, const char *cid, const char *pid, int qty, int *out_total_qty) {
     Cart *c = find_cart(sys, cid);
-    if (!c) return 1; /* ERR NO_CART */
+    if (!c) return 1; // ERR NO_CART 
 
     Product *p = find_product(sys, pid);
-    if (!p) return 2; /* ERR NO_PRODUCT */
+    if (!p) return 2; // ERR NO_PRODUCT 
 
     CartItem *curr = c->items;
     CartItem *prev = NULL;
@@ -714,10 +714,10 @@ int cmd_member_add(SystemState *sys, const char *mid, const char *name) {
 // [NEW: Member Feature] 12. MEMBER_CART: link cart to member
 int cmd_member_cart(SystemState *sys, const char *cid, const char *mid) {
     Cart *c = find_cart(sys, cid);
-    if (!c) return 1; /* ERR NO_CART */
+    if (!c) return 1; // ERR NO_CART 
 
     Member *m = find_member(sys, mid);
-    if (!m) return 2; /* ERR NO_MEMBER */
+    if (!m) return 2; // ERR NO_MEMBER 
 
     strncpy(c->mid, mid, MAX_ID_LEN - 1);
     c->mid[MAX_ID_LEN - 1] = '\0';
